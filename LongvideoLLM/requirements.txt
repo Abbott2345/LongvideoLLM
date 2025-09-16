@@ -1,0 +1,12 @@
+# requirements.txt
+
+transformers>=4.40.0
+torch>=2.1.0
+torchvision
+datasets
+accelerate
+opencv-python-headless
+scipy
+swanlab
+pyyaml
+safetensors

@@ -1,0 +1,39 @@
+# configs/train_config.yaml
+
+# -- Paths --
+model_name_or_path: "../model_zoo/Qwen3-0.6B"
+vision_model_path: "../model_zoo/SmolVLM2-256M-Video-Instruct"
+train_annotations_file: "../dummy_data/annotations.jsonl"
+video_dir: "../dummy_data/videos"
+output_dir: "./checkpoints/Qwen3-LongVideo-LLM"
+
+# -- Video Preprocessing --
+num_clips: 10
+frames_per_clip: 8 # Total frames = 80
+
+# -- Training Arguments --
+overwrite_output_dir: true
+report_to: "swanlab"
+remove_unused_columns: false
+
+# -- Stage 1: Train Aggregator & Projector --
+num_train_epochs_stage1: 2
+learning_rate_stage1: 0.0001
+run_name_stage1: "LongVideoLLM-Stage1-Aggregator"
+
+# -- Stage 2: Train Clip Encoder + Stage 1 parts --
+num_train_epochs_stage2: 3
+learning_rate_stage2: 0.00002
+run_name_stage2: "LongVideoLLM-Stage2-Encoder"
+
+# -- General Hyperparameters --
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+bf16: true
+optim: "adamw_torch"
+lr_scheduler_type: "cosine"
+warmup_ratio: 0.1
+logging_steps: 5
+save_strategy: "epoch"
+save_total_limit: 2
+dataloader_num_workers: 4
